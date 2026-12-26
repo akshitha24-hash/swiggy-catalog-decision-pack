@@ -53,4 +53,4 @@ Applied in this exact order, on the de-duplicated table unless stated otherwise:
 
 ## AI assistance
 
-This repository's code, documentation and Part D agent artifacts were drafted with the assistance of Claude (Anthropic), working from this assignment brief, and reviewed for correctness before being committed. The two Part D chat runs (`agent/baseline_run.md`, `agent/run_1.md`) are genuine, independently generated chat-assistant replies, not hand-written examples: each was produced by a fresh assistant session given only the stated first message (no prior context), exactly as the brief requires for a baseline run with no specification and a guided run with the specification and grounding pack pasted first.
+An AI assistant helped draft the code in `code/` and `helpers.py`, and the Part D agent runs (`agent/baseline_run.md`, `agent/run_1.md`) were produced by independent assistant sessions as the brief requires.
