@@ -55,6 +55,11 @@ def build_clean_table():
 
     df = deduped.copy()
 
+    # is_chain defect count: de-duplicated rows whose value is anything other than
+    # exactly "Yes" or "No", counted before is_chain is standardised below.
+    is_chain_nonstandard = int((~df["is_chain"].isin(["Yes", "No"])).sum())
+    assert is_chain_nonstandard == 89, f"expected 89 non-standard is_chain values, got {is_chain_nonstandard}"
+
     blank_rating = int(df["rating"].isna().sum() + (df["rating"].astype(str).str.strip() == "").sum())
     # rating column may be read as object due to blanks; coerce for numeric checks
     rating_numeric = pd.to_numeric(df["rating"], errors="coerce")
@@ -118,6 +123,7 @@ def build_clean_table():
     results = {
         "raw_rows": raw_rows,
         "duplicate_rows": duplicate_rows,
+        "is_chain_nonstandard": is_chain_nonstandard,
         "rows_after_dedupe": rows_after_dedupe,
         "blank_rating": blank_rating,
         "impossible_rating": impossible_rating,
@@ -171,3 +177,5 @@ if __name__ == "__main__":
     print("Part A complete.")
     for key in key_order:
         print(f"{key} = {fmt(results[key])}")
+    print(f"is_chain_nonstandard = {fmt(results['is_chain_nonstandard'])}  "
+          f"(data-dictionary note, not a results-file key)")

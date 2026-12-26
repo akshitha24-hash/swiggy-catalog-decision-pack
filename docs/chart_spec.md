@@ -15,11 +15,11 @@ Three charts to carry the catalog-investment decision. No images are submitted; 
 |---|---|
 | Biryani | 590.3534 |
 | North Indian | 508.3802 |
-| South Indian | 442.5410 |
 | Fast Food | 465.7677 |
+| South Indian | 442.5410 |
+| Chinese | 380.2979 |
 | Mughlai | 332.2267 |
 | Pizza | 332.1134 |
-| Chinese | 380.2979 |
 | Street Food | 282.4583 |
 | Bakery | 242.1571 |
 | Desserts | 219.3750 |
